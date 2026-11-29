@@ -31,7 +31,7 @@
 
 #include "lutok/exceptions.hpp"
 #include "lutok/operations.hpp"
-#include "lutok/state.ipp"
+#include "lutok/state.hpp"
 #include "lutok/test_utils.hpp"
 
 namespace {

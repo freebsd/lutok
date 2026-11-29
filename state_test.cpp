@@ -35,7 +35,7 @@
 
 #include "lutok/c_gate.hpp"
 #include "lutok/exceptions.hpp"
-#include "lutok/state.ipp"
+#include "lutok/state.hpp"
 #include "lutok/test_utils.hpp"
 
 // A note about the lutok::state tests.

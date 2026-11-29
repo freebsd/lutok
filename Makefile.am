@@ -70,7 +70,6 @@ pkginclude_HEADERS += lutok/exceptions.hpp
 pkginclude_HEADERS += lutok/operations.hpp
 pkginclude_HEADERS += lutok/stack_cleaner.hpp
 pkginclude_HEADERS += lutok/state.hpp
-pkginclude_HEADERS += lutok/state.ipp
 pkginclude_HEADERS += lutok/test_utils.hpp
 
 lib_LTLIBRARIES = liblutok.la
@@ -87,7 +86,6 @@ liblutok_la_SOURCES += lutok/exceptions.hpp
 liblutok_la_SOURCES += lutok/operations.hpp
 liblutok_la_SOURCES += lutok/stack_cleaner.hpp
 liblutok_la_SOURCES += lutok/state.hpp
-liblutok_la_SOURCES += lutok/state.ipp
 liblutok_la_CPPFLAGS = $(LUTOK_CFLAGS)
 liblutok_la_LDFLAGS = -version-info 4:0:0
 liblutok_la_LIBADD = $(LUA_LIBS)

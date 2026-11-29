@@ -30,7 +30,7 @@
 #include <cstring>
 
 #include "lutok/exceptions.hpp"
-#include "lutok/state.ipp"
+#include "lutok/state.hpp"
 
 ATF_TEST_CASE_WITHOUT_HEAD(error);
 ATF_TEST_CASE_BODY(error)

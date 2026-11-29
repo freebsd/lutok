@@ -30,7 +30,7 @@
 #include <lua.hpp>
 
 #include "lutok/debug.hpp"
-#include "lutok/state.ipp"
+#include "lutok/state.hpp"
 #include "lutok/test_utils.hpp"
 
 ATF_TEST_CASE_WITHOUT_HEAD(get_info);
