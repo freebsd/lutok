@@ -165,6 +165,11 @@ state_test_SOURCES = state_test.cpp lutok/test_utils.hpp
 state_test_CXXFLAGS = $(LUTOK_CFLAGS) $(ATF_CXX_CFLAGS)
 state_test_LDADD = $(LUTOK_LIBS) $(ATF_CXX_LIBS)
 
+tests_PROGRAMS += state_unwinding_test
+state_unwinding_test_SOURCES = state_unwinding_test.cpp
+state_unwinding_test_CXXFLAGS = $(LUTOK_CFLAGS) $(ATF_CXX_CFLAGS)
+state_unwinding_test_LDADD = $(LUTOK_LIBS) $(ATF_CXX_LIBS)
+
 check-local: check-kyua
 PHONY_TARGETS += check-kyua
 check-kyua:
