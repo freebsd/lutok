@@ -27,6 +27,7 @@
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 CODE_COVERAGE_DIRS =
+DISTCLEANFILES =
 
 #
 # Supporting logic to run our custom testsuite.
@@ -246,6 +247,8 @@ if WITH_DOXYGEN
 # time the code is modified.  (And, after all, the documentation is not
 # installed so generating it unconditionally is not a big problem.)
 all-local: api-docs/api-docs.tag
+
+DISTCLEANFILES+=	Doxyfile
 
 api-docs/api-docs.tag: $(builddir)/Doxyfile $(SOURCES)
 	$(AM_V_GEN)rm -rf api-docs; \
