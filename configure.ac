@@ -38,7 +38,7 @@ AC_CONFIG_AUX_DIR([admin])
 AC_CONFIG_FILES([Doxyfile Makefile])
 AC_CONFIG_HEADERS([config.h])
 AC_CONFIG_MACRO_DIR([m4])
-AC_CONFIG_SRCDIR([state.hpp])
+AC_CONFIG_SRCDIR([state.cpp])
 
 AC_USE_SYSTEM_EXTENSIONS
 

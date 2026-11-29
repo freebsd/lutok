@@ -26,7 +26,7 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-/// \file state.hpp
+/// \file lutok/state.hpp
 /// Provides the state wrapper class for the Lua C state.
 
 #if !defined(LUTOK_STATE_HPP)
