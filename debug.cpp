@@ -40,7 +40,7 @@ struct lutok::debug::impl {
 };
 
 /// Constructor for an empty debug structure.
-lutok::debug::debug(void) : _pimpl(new impl())
+lutok::debug::debug(void) : _pimpl(std::make_shared<impl>())
 {
 }
 
