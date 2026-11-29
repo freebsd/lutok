@@ -33,10 +33,10 @@
 #include <lua.hpp>
 #include <stdexcept>
 
-#include "c_gate.hpp"
-#include "exceptions.hpp"
-#include "state.ipp"
-#include "test_utils.hpp"
+#include "lutok/c_gate.hpp"
+#include "lutok/exceptions.hpp"
+#include "lutok/state.ipp"
+#include "lutok/test_utils.hpp"
 
 // A note about the lutok::state tests.
 //

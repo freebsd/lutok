@@ -26,54 +26,52 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-/// \file debug.hpp
-/// Provides the debug wrapper class for the Lua C debug state.
+/// \file lutok/exceptions.hpp
+///
+/// \brief Exception types raised by lutok.
 
-#if !defined(LUTOK_DEBUG_HPP)
-#define LUTOK_DEBUG_HPP
+#if !defined(LUTOK_EXCEPTIONS_HPP)
+#define LUTOK_EXCEPTIONS_HPP
 
-#include <memory>
+#include <stdexcept>
 #include <string>
 
 namespace lutok {
 
 class state;
 
-/// A model for the Lua debug state.
-///
-/// This extremely-simple class provides a mechanism to hide the internals of
-/// the C native lua_Debug type, exposing its internal fields using friendlier
-/// C++ types.
-///
-/// This class also acts as a complement to the state class by exposing any
-/// state-related functions as methods of this function.  For example, while it
-/// might seem that get_info() belongs in state, we expose it from here because
-/// its result is really mutating a debug object, not the state object.
-class debug {
-    struct impl;
+/// \brief Base exception for lutok errors.
+class error : public std::runtime_error {
+public:
+    explicit error(const std::string&);
+    ~error(void) noexcept override;
+};
 
-    /// Pointer to the shared internal implementation.
-    std::shared_ptr<impl> _pimpl;
+/// \brief Exception for errors raised by the Lua API library.
+class api_error final : public error {
+    /// \brief Name of the Lua C API function that caused the error.
+    std::string _api_function;
 
 public:
-    debug(void);
-    ~debug(void);
+    explicit api_error(const std::string&, const std::string&);
+    ~api_error(void) noexcept override;
 
-    void get_info(state&, const std::string&) const;
-    void get_stack(state&, int) const;
+    static api_error from_stack(state&, const std::string&);
 
-    [[nodiscard]] int event(void) const;
-    [[nodiscard]] std::string name(void) const;
-    [[nodiscard]] std::string name_what(void) const;
-    [[nodiscard]] std::string what(void) const;
-    [[nodiscard]] std::string source(void) const;
-    [[nodiscard]] int current_line(void) const;
-    [[nodiscard]] int n_ups(void) const;
-    [[nodiscard]] int line_defined(void) const;
-    [[nodiscard]] int last_line_defined(void) const;
-    [[nodiscard]] std::string short_src(void) const;
+    [[nodiscard]] const std::string& api_function(void) const;
+};
+
+/// \brief File not found error.
+class file_not_found_error final : public error {
+    std::string _filename;
+
+public:
+    explicit file_not_found_error(const std::string&);
+    ~file_not_found_error(void) noexcept override;
+
+    [[nodiscard]] const std::string& filename(void) const;
 };
 
 } // namespace lutok
 
-#endif // !defined(LUTOK_DEBUG_HPP)
+#endif // !defined(LUTOK_EXCEPTIONS_HPP)

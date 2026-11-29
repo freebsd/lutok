@@ -41,9 +41,9 @@
 
 #include <atf-c++.hpp>
 
-#include "c_gate.hpp"
-#include "exceptions.hpp"
-#include "state.hpp"
+#include "lutok/c_gate.hpp"
+#include "lutok/exceptions.hpp"
+#include "lutok/state.hpp"
 
 namespace {
 

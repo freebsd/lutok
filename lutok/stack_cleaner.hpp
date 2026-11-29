@@ -26,7 +26,7 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-/// \file stack_cleaner.hpp
+/// \file lutok/stack_cleaner.hpp
 /// Provides the stack_cleaner class.
 
 #if !defined(LUTOK_STACK_CLEANER_HPP)

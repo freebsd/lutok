@@ -26,25 +26,54 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-/// \file operations.hpp
-/// Extra generic functions to interact with Lua.
+/// \file lutok/debug.hpp
+/// Provides the debug wrapper class for the Lua C debug state.
 
-#if !defined(LUTOK_OPERATIONS_HPP)
-#define LUTOK_OPERATIONS_HPP
+#if !defined(LUTOK_DEBUG_HPP)
+#define LUTOK_DEBUG_HPP
 
-#include <lutok/state.hpp>
-#include <map>
+#include <memory>
 #include <string>
-#include <vector>
 
 namespace lutok {
 
-void create_module(state&, const std::string&,
-                   const std::map<std::string, cxx_function>&);
-unsigned int do_file(state&, const std::string&, int, int, int);
-unsigned int do_string(state&, const std::string&, int, int, int);
-void eval(state&, const std::string&, int);
+class state;
+
+/// A model for the Lua debug state.
+///
+/// This extremely-simple class provides a mechanism to hide the internals of
+/// the C native lua_Debug type, exposing its internal fields using friendlier
+/// C++ types.
+///
+/// This class also acts as a complement to the state class by exposing any
+/// state-related functions as methods of this function.  For example, while it
+/// might seem that get_info() belongs in state, we expose it from here because
+/// its result is really mutating a debug object, not the state object.
+class debug {
+    struct impl;
+
+    /// Pointer to the shared internal implementation.
+    std::shared_ptr<impl> _pimpl;
+
+public:
+    debug(void);
+    ~debug(void);
+
+    void get_info(state&, const std::string&) const;
+    void get_stack(state&, int) const;
+
+    [[nodiscard]] int event(void) const;
+    [[nodiscard]] std::string name(void) const;
+    [[nodiscard]] std::string name_what(void) const;
+    [[nodiscard]] std::string what(void) const;
+    [[nodiscard]] std::string source(void) const;
+    [[nodiscard]] int current_line(void) const;
+    [[nodiscard]] int n_ups(void) const;
+    [[nodiscard]] int line_defined(void) const;
+    [[nodiscard]] int last_line_defined(void) const;
+    [[nodiscard]] std::string short_src(void) const;
+};
 
 } // namespace lutok
 
-#endif // !defined(LUTOK_OPERATIONS_HPP)
+#endif // !defined(LUTOK_DEBUG_HPP)
