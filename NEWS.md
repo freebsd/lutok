@@ -1,5 +1,24 @@
 # Major changes between releases
 
+## Changes in version 0.7.2
+
+Released on 20XX/YY/ZZ.
+
+### Summary
+
+
+
+### Bugfixes
+
+
+
+### Developer Workflow Changes
+
+
+
+**Full Changelog**:
+https://github.com/freebsd/lutok/compare/lutok-0.7.1...lutok-0.7.2
+
 ## Changes in version 0.7.1
 
 Released on 2026/11/30.
