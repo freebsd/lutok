@@ -5,7 +5,7 @@
 # Example:
 # 	./admin/make-release.sh atf-0.23
 
-readonly REPO=freebsd/lutok
+: "${REPO=freebsd/lutok}"
 
 set -eux
 
