@@ -22,7 +22,7 @@
 #
 env:
     ATF_REPO: freebsd/atf
-    ATF_REF: atf-0.26.1
+    ATF_REF: atf-0.27.0
     KYUA_REPO: freebsd/kyua
     KYUA_REF: kyua-0.15.2
 
