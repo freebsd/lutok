@@ -38,7 +38,7 @@
 #include <iostream>
 #include <lutok/exceptions.hpp>
 #include <lutok/operations.hpp>
-#include <lutok/state.ipp>
+#include <lutok/state.hpp>
 #include <map>
 #include <sstream>
 #include <stdexcept>
