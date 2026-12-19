@@ -56,9 +56,13 @@ check_error_unwinds_cpp(lutok::cxx_function callback, const char* script,
     state.set_global("callback");
     state.load_string(script);
 
-    ATF_REQUIRE_THROW_RE(lutok::api_error, expected_message,
-                         state.pcall(0, 0, 0));
-    ATF_REQUIRE_EQ(1, destroyed);
+    if (expected_message == nullptr)
+        ATF_REQUIRE_EQ(0, destroyed);
+    else {
+        ATF_REQUIRE_THROW_RE(lutok::api_error, expected_message,
+                             state.pcall(0, 0, 0));
+        ATF_REQUIRE_EQ(1, destroyed);
+    }
 }
 
 } // anonymous namespace
@@ -115,7 +119,7 @@ ATF_TEST_CASE_BODY(get_global__destructor_longjmp)
             state.get_global("missing");
             return 0;
         },
-        lua_script);
+        lua_script, nullptr);
 }
 
 ATF_TEST_CASE_WITHOUT_HEAD(set_global__destructor_longjmp);

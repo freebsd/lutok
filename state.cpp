@@ -68,21 +68,6 @@ protected_rawset(lua_State* state)
     return 0;
 }
 
-/// Wrapper around lua_getglobal to run in a protected environment.
-///
-/// \pre stack(-1) is the name of the global to get.
-/// \post stack(-1) is the value of the global.
-///
-/// \param state The Lua C API state.
-///
-/// \return The number of return values pushed onto the stack.
-int
-protected_getglobal(lua_State* state)
-{
-    lua_getglobal(state, lua_tostring(state, -1));
-    return 1;
-}
-
 /// Wrapper around lua_gettable to run in a protected environment.
 ///
 /// \pre stack(-2) is the table to get the element from.
@@ -321,10 +306,8 @@ lutok::state::close(void) const
 void
 lutok::state::get_global(const std::string& name)
 {
-    lua_pushcfunction(_pimpl->lua_state, protected_getglobal);
+    lua_pushglobaltable(_pimpl->lua_state);
     lua_pushstring(_pimpl->lua_state, name.c_str());
-    if (lua_pcall(_pimpl->lua_state, 1, 1, 0) != 0)
-        throw lutok::api_error::from_stack(*this, "lua_getglobal");
 }
 
 /// Pushes a reference to the global table onto the stack.
