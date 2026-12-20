@@ -208,12 +208,75 @@ ATF_TEST_CASE_BODY(get_global_table)
 {
     lutok::state state;
     ATF_REQUIRE(luaL_dostring(raw(state), "global_variable = 'hello'") == 0);
+    const int initial_top = state.get_top();
+    const int global_table_index = initial_top + 1;
+
     state.get_global_table();
-    lua_pushstring(raw(state), "global_variable");
-    lua_gettable(raw(state), -2);
+    ATF_REQUIRE_EQ(global_table_index, state.get_top());
+    ATF_REQUIRE(state.is_table(global_table_index));
+    lua_getfield(raw(state), global_table_index, "global_variable");
     ATF_REQUIRE(lua_isstring(raw(state), -1));
     ATF_REQUIRE(std::strcmp("hello", lua_tostring(raw(state), -1)) == 0);
     lua_pop(raw(state), 2);
+    ATF_REQUIRE_EQ(initial_top, state.get_top());
+}
+
+ATF_TEST_CASE_WITHOUT_HEAD(get_global_table__non_empty_stack);
+ATF_TEST_CASE_BODY(get_global_table__non_empty_stack)
+{
+    lutok::state state;
+    const int original_value = 123;
+    state.push_integer(original_value);
+    const int original_index = state.get_top();
+    const int global_table_index = original_index + 1;
+
+    state.get_global_table();
+    ATF_REQUIRE_EQ(global_table_index, state.get_top());
+    ATF_REQUIRE(state.is_table(global_table_index));
+    ATF_REQUIRE_EQ(original_value, state.to_integer(original_index));
+    state.pop(global_table_index);
+}
+
+ATF_TEST_CASE_WITHOUT_HEAD(get_global_table__same_table);
+ATF_TEST_CASE_BODY(get_global_table__same_table)
+{
+    lutok::state state;
+    state.get_global_table();
+    const int first_index = state.get_top();
+    const int second_index = first_index + 1;
+
+    state.get_global_table();
+    ATF_REQUIRE_EQ(second_index, state.get_top());
+    ATF_REQUIRE(state.is_table(first_index));
+    ATF_REQUIRE(lua_rawequal(raw(state), first_index, second_index));
+    state.pop(2);
+}
+
+// Indexing a missing global table (nil) outside a protected call could abort
+// the process.
+ATF_TEST_CASE_WITHOUT_HEAD(get_global_table__missing);
+ATF_TEST_CASE_BODY(get_global_table__missing)
+{
+    lutok::state state;
+    lua_pushnil(raw(state));
+    lua_rawseti(raw(state), lutok::registry_index, LUA_RIDX_GLOBALS);
+    const int initial_top = state.get_top();
+
+    ATF_REQUIRE_THROW(lutok::api_error, state.get_global_table());
+    ATF_REQUIRE_EQ(initial_top, state.get_top());
+}
+
+ATF_TEST_CASE_WITHOUT_HEAD(get_global_table__invalid);
+ATF_TEST_CASE_BODY(get_global_table__invalid)
+{
+    lutok::state state;
+    const int invalid_globals = 42;
+    lua_pushinteger(raw(state), invalid_globals);
+    lua_rawseti(raw(state), lutok::registry_index, LUA_RIDX_GLOBALS);
+    const int initial_top = state.get_top();
+
+    ATF_REQUIRE_THROW(lutok::api_error, state.get_global_table());
+    ATF_REQUIRE_EQ(initial_top, state.get_top());
 }
 
 ATF_TEST_CASE_WITHOUT_HEAD(get_metafield__ok);
@@ -1050,6 +1113,10 @@ ATF_INIT_TEST_CASES(tcs)
     ATF_ADD_TEST_CASE(tcs, get_global__ok);
     ATF_ADD_TEST_CASE(tcs, get_global__undefined);
     ATF_ADD_TEST_CASE(tcs, get_global_table);
+    ATF_ADD_TEST_CASE(tcs, get_global_table__non_empty_stack);
+    ATF_ADD_TEST_CASE(tcs, get_global_table__same_table);
+    ATF_ADD_TEST_CASE(tcs, get_global_table__missing);
+    ATF_ADD_TEST_CASE(tcs, get_global_table__invalid);
     ATF_ADD_TEST_CASE(tcs, get_metafield__ok);
     ATF_ADD_TEST_CASE(tcs, get_metafield__undefined);
     ATF_ADD_TEST_CASE(tcs, get_metatable__ok);
