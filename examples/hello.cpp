@@ -30,7 +30,7 @@
 /// Minimal example using Lua code to print a traditional hello-world message.
 
 #include <cstdlib>
-#include <lutok/state.ipp>
+#include <lutok/state.hpp>
 
 /// Program's entry point.
 ///
