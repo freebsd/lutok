@@ -893,6 +893,63 @@ ATF_TEST_CASE_BODY(raw_set)
     lua_pop(raw(state), 3);
 }
 
+ATF_TEST_CASE_WITHOUT_HEAD(raw_set__registry_index);
+ATF_TEST_CASE_BODY(raw_set__registry_index)
+{
+    lutok::state state;
+    const int sentinel = 876;
+    const std::string key = "lutok.raw_set";
+    const int value = 345;
+
+    state.push_integer(sentinel);
+    state.push_string(key);
+    state.push_integer(value);
+    state.raw_set(lutok::registry_index);
+
+    ATF_REQUIRE_EQ(1, state.get_top());
+    ATF_REQUIRE_EQ(sentinel, state.to_integer(-1));
+    state.push_string(key);
+    state.raw_get(lutok::registry_index);
+    ATF_REQUIRE(state.is_number(-1));
+    ATF_REQUIRE_EQ(value, state.to_integer(-1));
+    state.pop(2);
+}
+
+ATF_TEST_CASE_WITHOUT_HEAD(raw_set__upvalue_index);
+ATF_TEST_CASE_BODY(raw_set__upvalue_index)
+{
+    lutok::state state;
+    const std::string key = "foo";
+    const int value = 345;
+
+    state.new_table();
+    const int target = state.get_top();
+    // Keep the original reference on the stack to check the write later.
+    state.push_value(target);
+    state.new_table();
+
+    // Capture the target as upvalue 1 and a second table as upvalue 2.
+    // A shifted pseudo-index would direct the write to the second table.
+    state.push_cxx_closure(
+        [](lutok::state& callback) {
+            callback.raw_set(lutok::state::upvalue_index(1));
+            // Return any arguments that raw_set failed to consume.
+            return callback.get_top();
+        },
+        2);
+    state.push_string(key);
+    state.push_integer(value);
+    // Keep all results so the stack height check catches leftovers.
+    state.pcall(2, LUA_MULTRET, 0);
+
+    ATF_REQUIRE_EQ(target, state.get_top());
+    state.push_string(key);
+    state.raw_get(target);
+    ATF_REQUIRE(state.is_number(-1));
+    ATF_REQUIRE_EQ(value, state.to_integer(-1));
+    state.pop(2);
+}
+
 ATF_TEST_CASE_WITHOUT_HEAD(registry_index);
 ATF_TEST_CASE_BODY(registry_index)
 {
@@ -1104,6 +1161,8 @@ ATF_INIT_TEST_CASES(tcs)
     ATF_ADD_TEST_CASE(tcs, push_value);
     ATF_ADD_TEST_CASE(tcs, raw_get);
     ATF_ADD_TEST_CASE(tcs, raw_set);
+    ATF_ADD_TEST_CASE(tcs, raw_set__registry_index);
+    ATF_ADD_TEST_CASE(tcs, raw_set__upvalue_index);
     ATF_ADD_TEST_CASE(tcs, registry_index);
     ATF_ADD_TEST_CASE(tcs, set_global);
     ATF_ADD_TEST_CASE(tcs, set_metatable);
