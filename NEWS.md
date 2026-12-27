@@ -1,5 +1,32 @@
 # Major changes between releases
 
+## Changes in version 0.7.3
+
+Released on 2027/XX/YY.
+
+### Summary
+
+
+### Bugfixes
+
+
+
+### Developer Workflow Changes
+
+
+
+### Enhancements
+
+
+
+### Miscellaneous
+
+
+
+
+**Full Changelog**:
+https://github.com/freebsd/lutok/compare/lutok-0.7.2...lutok-0.7.3
+
 ## Changes in version 0.7.2
 
 Released on 2026/12/26.
@@ -19,8 +46,6 @@ changes.
 
 * #96: Use lua_pushglobaltable in get_global_table
 * #97: Add tests for pseudo-indices in `state::raw_set`
-
-### Developer Workflow Changes
 
 **Full Changelog**:
 https://github.com/freebsd/lutok/compare/lutok-0.7.1...lutok-0.7.2
