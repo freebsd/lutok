@@ -330,13 +330,22 @@ lutok::state::get_global(const std::string& name)
 /// Pushes a reference to the global table onto the stack.
 ///
 /// \post state(-1) Contains the reference to the globals table.
+///
+/// \throw api_error If the stack cannot grow or the registry entry is
+/// missing or is not a table.
 void
 lutok::state::get_global_table(void) const
 {
-    lua_pushvalue(_pimpl->lua_state, registry_index);
-    lua_pushinteger(_pimpl->lua_state, LUA_RIDX_GLOBALS);
-    lua_gettable(_pimpl->lua_state, -2);
-    lua_remove(_pimpl->lua_state, -2);
+    lua_State* const L = _pimpl->lua_state;
+    if (!lua_checkstack(L, 1))
+        throw lutok::api_error("lua_pushglobaltable", "Cannot grow Lua stack");
+
+    lua_pushglobaltable(L);
+    if (!lua_istable(L, -1)) {
+        lua_pop(L, 1);
+        throw lutok::api_error("lua_pushglobaltable",
+                               "Global table is missing or invalid");
+    }
 }
 
 /// Wrapper around luaL_getmetafield.
