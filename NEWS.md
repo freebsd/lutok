@@ -2,19 +2,25 @@
 
 ## Changes in version 0.7.2
 
-Released on 20XX/YY/ZZ.
+Released on 2026/12/26.
 
 ### Summary
 
-
-
-### Bugfixes
-
-
+This release contains some minor enhancements and some developer workflow
+changes.
 
 ### Developer Workflow Changes
 
+* #91: Only run check when C/C++ source is changed
+* #92: feat: add CONTRIBUTING.md, et al
+* #95: feat(ci): convert common steps into composite actions
 
+### Enhancements
+
+* #96: Use lua_pushglobaltable in get_global_table
+* #97: Add tests for pseudo-indices in `state::raw_set`
+
+### Developer Workflow Changes
 
 **Full Changelog**:
 https://github.com/freebsd/lutok/compare/lutok-0.7.1...lutok-0.7.2
